@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة المستكشفين والعلماء الصغار 🚀</title>
+    <style>
+        /* إعدادات الخطوط والألوان العامة المبهجة للأطفال */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+        
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #2F3E46;
+            --light: #F7FFF7;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            margin: 0;
+            padding: 0;
+        }
+
+        /* الهيدر / رأس الصفحة */
+        header {
+            background: linear-gradient(135deg, var(--primary), #FF8E53);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            border-radius: 0 0 30px 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* حاوية المحتوى الرئيسي */
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        /* شبكة الوحدات العلمية */
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        /* بطاقة الوحدة */
+        .unit-card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+            border-color: var(--secondary);
+        }
+
+        .unit-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .unit-card h3 {
+            margin: 10px 0;
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+
+        .unit-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* النافذة المنبثقة لعرض محتويات الوحدة */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 25px;
+            width: 85%;
+            max-width: 900px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+            animation: slideDown 0.4s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* تصميم المواضيع والتبويبات داخل النافذة */
+        .topic-section {
+            background: #f9f9f9;
+            border-right: 5px solid var(--secondary);
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 0 15px 15px 0;
+        }
+
+        .topic-title {
+            color: var(--dark);
+            font-size: 1.4rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        /* أيقونات الأنشطة والمفاتيح */
+        .activity-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .activity-item {
+            background: white;
+            padding: 12px 15px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            font-size: 0.9rem;
+        }
+
+        .activity-item strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* ستايل مخصص للمستويات والكويزات */
+        .levels-indicator { background: #E8F0FE; border-radius: 8px; padding: 10px; margin-top: 5px;}
+        .quiz-indicator { background: #FFF3CD; border-radius: 8px; padding: 10px; margin-top: 5px;}
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🌟 منصة المستكشفين الصغار العلمية 🌟</h1>
+        <p>دليلك التفاعلي الجاهز للمغامرات، التجارب، والكويزات الممتعة للمرحلة الابتدائية</p>
+    </header>
+
+    <div class="container">
+        <div class="units-grid" id="unitsGrid"></div>
+    </div>
+
+    <div id="unitModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            <h2 id="modalTitle" style="color: var(--primary); font-size: 2rem; margin-top: 0;"></h2>
+            <p id="modalBigIdea" style="font-weight: bold; font-size: 1.1rem; margin-bottom: 30px; color: #555;"></p>
+            <div id="modalTopics"></div>
+        </div>
+    </div>
+
+    <script>
+        // قاعدة البيانات الكاملة للمادة العلمية (8 وحدات ومواضيعها)
+        const unitsData = [
+            {
+                id: 1,
+                title: "الوحدة ١: الفضاء والكون",
+                icon: "🚀",
+                bigIdea: "الفكرة الكبرى: نعيش على كوكب صغير داخل كون هائل مليء بالنجوم والكواكب والمجرات.",
+                topics: [
+                    {
+                        name: "النظام الشمسي والكواكب",
+                        idea: "ثمانية كواكب تدور حول الشمس، والأرض واحد منها.",
+                        fun: "اجعل كل طفل يمثّل كوكبًا ويدور حول «شمس» في منتصف الغرفة.",
+                        experiment: "كوّنوا نظامًا شمسيًا بكرات وفواكه بأحجام مختلفة ورتّبوها من الأقرب للشمس.",
+                        levels: "🔭 مستكشف: رتّب الكواكب وارسم النظام الشمسي | 🔬 محقق: قارن حجم كوكبين ولماذا يختلفان | ⚙️ مبتكر: صمّم بطاقة سفر لكوكب.",
+                        quiz: "سهل: كم عدد الكواكب؟ | متوسط: لماذا الأرض ليست حارة كعطارد؟ | تحدٍّ: رتّب الكواكب من الأصغر للأكبر.",
+                        sheet: "بطاقة تلوين للكواكب مع كتابة اسم كل كوكب وترتيبه."
+                    },
+                    {
+                        name: "النجوم والمجرات",
+                        idea: "النجوم شموس بعيدة، والمجرة تجمّع هائل من النجوم — مجرتنا هي درب التبانة.",
+                        fun: "أطفئوا الأنوار واصنعوا «سماء نجوم» على السقف وتخيّلوا رحلة بين النجوم.",
+                        experiment: "اثقبوا أكوابًا ورقية بشكل الأبراج وسلّطوا مصباحًا داخلها لعرض «كوكبة» على الجدار.",
+                        levels: "🔭 مستكشف: صنّف: نجم أم كوكب؟ | 🔬 محقق: لماذا نرى النجوم ليلًا فقط؟ | ⚙️ مبتكر: اخترع كوكبة جديدة وسمِّها واحكِ قصتها.",
+                        quiz: "سهل: ما اسم مجرتنا؟ | متوسط: لماذا تبدو النجوم صغيرة؟ | تحدٍّ: ما الفرق بين النجم والكوكب؟",
+                        sheet: "ورقة «صِل النقاط» لتكوين كوكبات معروفة."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "الوحدة ٢: النباتات",
+                icon: "🌱",
+                bigIdea: "الفكرة الكبرى: النباتات كائنات حية تصنع غذاءها بنفسها، وتمنحنا الأكسجين والطعام.",
+                topics: [
+                    {
+                        name: "مكوّنات النبات ووظائفها",
+                        idea: "للنبات جذر وساق وأوراق وزهرة، لكل جزء وظيفة.",
+                        fun: "افحصوا نبتة حقيقية وسمّوا أجزاءها بأيديكم بدل الصورة.",
+                        experiment: "ضعوا عود كرفس في ماء ملوّن؛ بعد ساعات يصعد اللون في الساق ويظهر كيف ينقل الماء.",
+                        levels: "🔭 مستكشف: ارسم نبتة وسمِّ أجزاءها | 🔬 محقق: راقب صعود الماء الملوّن واشرح الساق | ⚙️ مبتكر: صمّم ملصقًا يشرح وظيفة كل جزء.",
+                        quiz: "سهل: أي جزء يمتص الماء؟ | متوسط: لماذا للنبات جذور؟ | تحدٍّ: ماذا يحدث لو قُطعت الأوراق؟",
+                        sheet: "بطاقة تسمية أجزاء النبات مع سهم لكل جزء."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "الوحدة ٣: الحيوانات والبيئة",
+                icon: "🦁",
+                bigIdea: "الفكرة الكبرى: لكل كائن حيّ بيت ودور، وكلها مترابطة في نظام بيئي واحد.",
+                topics: [
+                    {
+                        name: "تصنيف الحيوانات",
+                        idea: "نصنّف الحيوانات إلى مجموعات: ثدييات، طيور، أسماك، زواحف، برمائيات.",
+                        fun: "لعبة «خمّن المجموعة»: يصف طفل حيوانًا ويخمّن الباقون تصنيفه.",
+                        experiment: "افرزوا بطاقات حيوانات إلى مجموعات حسب صفاتها (ريش/فرو/حراشف).",
+                        levels: "🔭 مستكشف: صنّف ٦ حيوانات لمجموعاتها | 🔬 محقق: لماذا الحوت ثديي لا سمكة؟ | ⚙️ مبتكر: صمّم مفتاح تصنيف بسيطًا بأسئلة نعم/لا.",
+                        quiz: "سهل: بماذا يتغطى جسم الطيور؟ | متوسط: ما الذي يميّز الثدييات؟ | تحدٍّ: صنّف حيوانًا غريبًا وبرّر.",
+                        sheet: "جدول فرز: الحيوان ← مجموعته ← دليلك."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "الوحدة ٤: جسم الإنسان",
+                icon: "🫀",
+                bigIdea: "الفكرة الكبرى: جسمنا آلة رائعة، لكل جزء فيها وظيفة تحفظنا أحياء وأصحّاء.",
+                topics: [
+                    {
+                        name: "الحواس الخمس",
+                        idea: "نعرف العالم بخمس حواس: البصر والسمع والشم والتذوّق واللمس.",
+                        fun: "«صندوق اللمس»: يخمّن الطفل أشياء بلمسها دون رؤية.",
+                        experiment: "اختبار تذوّق معصوب العينين مع إغلاق الأنف — يكتشف دور الشم في الطعم.",
+                        levels: "🔭 مستكشف: طابق كل حاسة بعضوها | 🔬 محقق: هل يتغيّر الطعم مع إغلاق الأنف؟ | ⚙️ مبتكر: صمّم لعبة تختبر حاسة واحدة.",
+                        quiz: "سهل: بأي عضو نسمع؟ | متوسط: أي حاستين تعملان معًا في الأكل؟ | تحدٍّ: كيف يعوّض الكفيف بصره؟",
+                        sheet: "بطاقة: الحاسة ← العضو ← مثال."
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "الوحدة ٥: الماء والطقس",
+                icon: "💧",
+                bigIdea: "الفكرة الكبرى: الماء يتحرّك في دورة لا تنتهي، ويصنع طقس كوكبنا.",
+                topics: [
+                    {
+                        name: "حالات الماء الثلاث",
+                        idea: "الماء صلب (ثلج) وسائل وغاز (بخار) حسب الحرارة.",
+                        fun: "اعرضوا مكعّب ثلج يذوب ثم بخارًا يتصاعد لرؤية الحالات الثلاث.",
+                        experiment: "راقبوا ثلجًا يذوب ثم ماءً يتبخّر بلطف (بإشراف).",
+                        levels: "🔭 مستكشف: صنّف صورًا لحالات الماء | 🔬 محقق: ما الذي يحوّل الثلج لماء؟ | ⚙️ مبتكر: صمّم تجربة تُظهر الحالات الثلاث.",
+                        quiz: "سهل: ما حالة الثلج؟ | متوسط: كيف يتحوّل الماء لبخار؟ | تحدٍّ: رتّب التحوّلات بالحرارة.",
+                        sheet: "ثلاث خانات لرسم كل حالة."
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "الوحدة ٦: الطاقة والكهرباء",
+                icon: "⚡",
+                bigIdea: "الفكرة الكبرى: الطاقة تحرّك كل شيء حولنا، والكهرباء تسري في دوائر مغلقة.",
+                topics: [
+                    {
+                        name: "أشكال الطاقة",
+                        idea: "للطاقة أشكال: حرارة، ضوء، حركة، صوت، كهرباء.",
+                        fun: "«صيد الطاقة» في البيت: كل طفل يجد مثالًا لكل شكل.",
+                        experiment: "افركوا اليدين لتوليد حرارة، وحرّكوا مسطرة لتوليد صوت — طاقة تتحوّل.",
+                        levels: "🔭 مستكشف: صنّف أجهزة حسب طاقتها | 🔬 محقق: كيف تتحوّل الطاقة في مصباح؟ | ⚙️ مبتكر: صمّم ملصقًا لأشكال الطاقة في بيتك.",
+                        quiz: "سهل: ما الذي يعطينا الدفء والضوء؟ | متوسط: أي طاقة في السيارة المتحرّكة؟ | تحدٍّ: تتبّع تحوّل الطاقة في مروحة.",
+                        sheet: "جدول: الجهاز ← شكل الطاقة."
+                    }
+                ]
+            },
+            {
+                id: 7,
+                title: "الوحدة ٧: القوى والحركة",
+                icon: "🧲",
+                bigIdea: "الفكرة الكبرى: الدفع والسحب قوى تحرّك الأشياء وتوقفها وتغيّر اتجاهها.",
+                topics: [
+                    {
+                        name: "الدفع والسحب والحركة",
+                        idea: "نحرّك الأشياء بدفعها أو سحبها.",
+                        fun: "لعبة: صنّفوا أفعالًا يومية إلى دفع أو سحب.",
+                        experiment: "أطلقوا سيارة لعبة من منحدر بارتفاعات مختلفة وقيسوا المسافة.",
+                        levels: "🔭 مستكشف: صنّف أفعالًا: دفع/سحب | 🔬 محقق: هل يزيد الارتفاع المسافة؟ جرّب | ⚙️ مبتكر: صمّم مضمار سباق للسيارة.",
+                        quiz: "سهل: هل فتح الباب دفع أم سحب؟ | متوسط: لماذا تسرع السيارة من منحدر أعلى؟ | تحدٍّ: كيف نجعلها تقطع أبعد؟",
+                        sheet: "جدول: الفعل ← دفع/سحب."
+                    }
+                ]
+            },
+            {
+                id: 8,
+                title: "الوحدة ٨: المادة وحالاتها",
+                icon: "🧪",
+                bigIdea: "الفكرة الكبرى: كل شيء حولنا مادة، لها حالات وخصائص ويمكن أن تتغيّر.",
+                topics: [
+                    {
+                        name: "الحالات الثلاث للمادة",
+                        idea: "المادة صلبة أو سائلة أو غازية.",
+                        fun: "صنّفوا أشياء الغرفة إلى صلب/سائل/غاز.",
+                        experiment: "انفخوا بالونًا لإثبات أن الغاز مادة تشغل حيّزًا.",
+                        levels: "🔭 مستكشف: صنّف مواد لحالاتها | 🔬 محقق: أثبت أن الهواء مادة | ⚙️ مبتكر: صمّم لوحة تصنيف للمواد.",
+                        quiz: "سهل: ما حالة الحجر؟ | متوسط: هل الهواء مادة؟ | تحدٍّ: صنّف مواد صعبة وبرّر.",
+                        sheet: "ثلاثة أعمدة لفرز المواد."
+                    }
+                ]
+            }
+        ];
+
+        // توليد البطاقات تلقائياً عند فتح الصفحة
+        const grid = document.getElementById('unitsGrid');
+        unitsData.forEach(unit => {
+            const card = document.createElement('div');
+            card.className = 'unit-card';
+            card.onclick = () => openUnit(unit.id);
+            card.innerHTML = `
+                <div class="unit-icon">${unit.icon}</div>
+                <h3>${unit.title}</h3>
+                <p>${unit.bigIdea.replace('الفكرة الكبرى: ', '')}</p>
+            `;
+            grid.appendChild(card);
+        });
+
+        // فتح النافذة المنبثقة وعرض محتوى الوحدة المختارة
+        function openUnit(id) {
+            const unit = unitsData.find(u => u.id === id);
+            document.getElementById('modalTitle').innerText = unit.title + " " + unit.icon;
+            document.getElementById('modalBigIdea').innerText = unit.bigIdea;
+            
+            const topicsContainer = document.getElementById('modalTopics');
+            topicsContainer.innerHTML = ''; // تفريغ المحتوى السابق
+
+            unit.topics.forEach(topic => {
+                const section = document.createElement('div');
+                section.className = 'topic-section';
+                section.innerHTML = `
+                    <h4 class="topic-title">🔷 موضوع: ${topic.name}</h4>
+                    <div class="activity-box">
+                        <div class="activity-item"><strong>💡 الجوهر العلمي (الفكرة):</strong> ${topic.idea}</div>
+                        <div class="activity-item"><strong>🎭 التوصيل الممتع:</strong> ${topic.fun}</div>
+                        <div class="activity-item"><strong>🏠 تجربة منزلية:</strong> ${topic.experiment}</div>
+                        <div class="activity-item"><strong>📝 ورقة العمل:</strong> ${topic.sheet}</div>
+                    </div>
+                    <div class="levels-indicator" style="margin-top:15px;">
+                        <strong>🎯 المهمة بالمستويات الثلاثة:</strong><br>${topic.levels}
+                    </div>
+                    <div class="quiz-indicator" style="margin-top:10px;">
+                        <strong>❓ كويز متدرج:</strong><br>${topic.quiz}
+                    </div>
+                `;
+                topicsContainer.appendChild(section);
+            });
+
+            document.getElementById('unitModal').style.display = "block";
+        }
+
+        // إغلاق النافذة
+        function closeModal() {
+            document.getElementById('unitModal').style.display = "none";
+        }
+
+        // إغلاق النافذة عند الضغط خارجها
+        window.onclick = function(event) {
+            const modal = document.getElementById('unitModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
